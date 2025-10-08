@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+D:\java Cdac practice\Algorithm and data Structure\Stack\.metadata\.plugins\org.eclipse.jdt.core
+1865797976.index
+897057862.index
+1238148118.index

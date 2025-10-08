@@ -1,0 +1,13 @@
+
+public class MyCharStack {
+
+	private int top;
+	private char[] a;
+	
+	public MyCharStack()
+	{
+		top = -1;
+		a = new char[10];
+	}
+	
+}

@@ -1,0 +1,121 @@
+
+public class TwoStack {
+	
+	private int topA;
+	private int topB;
+	private int[] a;
+	
+	public TwoStack()
+	{
+		int[] a = new int[10];
+		topA = -1;
+		topB = a.length - 1;
+	}
+	
+	public TwoStack(int s)
+	{
+		int[] a = new int[s];
+		topA = -1;
+		topB = s - 1;
+	}
+	
+	public boolean isEmptyA()
+	{
+		if(topA == -1)
+			return true;
+		return false;
+	}
+	
+	public boolean isEmptyB()
+	{
+		if(topB == a.length)
+			return true;
+		return false;
+	}
+	
+	public boolean isFull()
+	{
+		if(topA == topB - 1)
+			return true;
+		return false;
+	}
+	
+	public void pushA(int data)
+	{
+		if(isFull())
+		{
+			System.out.println("Stack is full");
+			return;
+		}
+		topA++;
+		a[topA] = data;
+		System.out.println(a[topA]+" element added in stack A");
+	}
+	
+	public void pushB(int data)
+	{
+		if(isFull())
+		{
+			System.out.println("stack is full");
+			return;
+		}
+		topB--;
+		a[topB] = data;
+		System.out.println(a[topB]+" element added in stack A");
+	}
+	
+	public int popA()
+	{
+		int d = -999;
+		if(isEmptyA())
+		{
+			System.out.println("Stack is Empty");
+			return d;
+		}
+		d = a[topA];
+		topA--;
+		return d;
+	}
+	
+	public int popB()
+	{
+		int d = -999;
+		if(isEmptyB())
+		{
+			System.out.println("Stack is Empty");
+			return d;
+		}
+		d = a[topB];
+		topB++;
+		return d;
+	}
+	
+	public int peekA()
+	{
+		int d = -999;
+		if(isEmptyA())
+		{
+			System.out.println("Stack is Empty");
+			return d;
+		}
+		d = a[topA];
+		return d;
+	}
+	
+	public int peekB()
+	{
+		int d = -999;
+		if(isEmptyB())
+		{
+			System.out.println("Stack is Empty");
+			return d;
+		}
+		d = a[topB];
+		return d;
+	}
+	
+	
+	
+	
+
+}

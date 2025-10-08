@@ -1,0 +1,61 @@
+
+public class BracketBalencing {
+
+	private String expression;
+	private MyCharStack st = new MyCharStack(exp.length);
+	
+	public BracketBalencing(String expression)
+	{
+		this.expression = expression;
+	}
+	
+	public boolean match(char ch1, char ch2)
+	{
+		if(((ch1 == '(') && (ch2 == ')')) || ((ch1 == '{') && (ch2 == '}')) || ((ch1 == '[') && (ch2 == ']'))) 
+		{
+			return true;
+		}
+		return false;
+	}
+	
+	public void checkBrackets()
+	{
+		int i = 0;
+		char exp[] = expression.toCharArray();
+		while(exp[i] != '\0')
+		{
+			if((exp[i] == '(') || (exp[i] == '{') || (exp[i] == '['))
+			{
+				st.push(exp[i]);
+			}
+			if(match(exp[i], st.peek()))
+			{
+				if(st.isEmpty())
+				{
+					System.out.println("Not Match");
+					break;
+				}
+				else
+				{
+					st.pop();
+				}
+			}
+		}
+		
+		if(!st.isEmpty())
+		{
+			System.out.println("Not match");
+		}
+		else
+		{
+			System.out.println("match");
+		}
+	}
+	
+	public static void main(String[] args) {
+		
+		BracketBalencing obj = new BracketBalencing("([2+3])");
+		obj.checkBrackets();
+		
+	}
+}

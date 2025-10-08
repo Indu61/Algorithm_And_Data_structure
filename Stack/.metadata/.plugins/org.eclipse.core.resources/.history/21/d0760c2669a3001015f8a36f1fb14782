@@ -1,0 +1,32 @@
+
+public class BracketBalencing {
+
+	private char[] exp;
+	private MyCharStack st = new MyCharStack(exp.length);
+	
+	public BracketBalencing(char[] exp)
+	{
+		this.exp = exp;
+	}
+	
+	public boolean match(char ch1, char ch2)
+	{
+		if(((ch1 == '(') && (ch2 == ')')) || ((ch1 == '{') && (ch2 == '}')) || ((ch1 == '[') && (ch2 == ']'))) 
+		{
+			return true;
+		}
+		return false;
+	}
+	
+	public void checkBrackets()
+	{
+		int i = 0;
+		while(exp[i] != '\0')
+		{
+			if((exp[i] == '(') || (exp[i] == '{') || (exp[i] == '['))
+			{
+				
+			}
+		}
+	}
+}
